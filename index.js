@@ -1,0 +1,30 @@
+require("dotenv").config()
+require("./shared/utils/passport")
+const express = require("express")
+const cors = require("cors")
+
+const userRouter = require("./routes/userRouter")
+const authRouter = require("./routes/authRouter")
+const categoryRouter = require("./routes/categoryRouter")
+const productRouter = require("./routes/productRouter")
+const cartRouter = require("./routes/cartRouter")
+const orderRouter = require("./routes/orderRouter")
+const connectDB = require("./config/connectDB")
+const errorMiddleware = require("./shared/error-handling/error.middleware")
+
+const { PORT = 4000, MONGO_URL } = process.env
+const app = express()
+app.use(express.json())
+app.use(cors())
+app.use("/api/users", userRouter)
+app.use("/api/auth", authRouter)
+app.use("/api/category", categoryRouter)
+app.use("/api/products", productRouter)
+app.use("/api/cart", cartRouter)
+app.use("/api/orders", orderRouter)
+app.use(errorMiddleware)
+
+app.listen(PORT, () => {
+  connectDB(MONGO_URL)
+  console.log("server is running on port", PORT)
+})
